@@ -3,57 +3,64 @@ import Image from 'next/image'
 
 export default function HomePage() {
   return (
-    <main className='min-h-[80vh] flex flex-col items-center justify-center text-center p-6'>
+    <section className='min-h-[calc(100vh-11rem)] flex flex-col items-center justify-start pt-6 pb-12 text-center'>
       <div className='flex flex-col items-center max-w-2xl'>
-        {/* 1. Professional Headshot */}
-        <div
-          className='mb-8 relative w-40 h-40 md:w-48 md:h-48 rounded-full shadow-xl border-4 border-white'
-          style={{
-            backgroundImage: "url('/images/harold-headshot.png')",
-            backgroundSize: 'cover',
-            backgroundPosition: 'top center',
-            backgroundRepeat: 'no-repeat',
-          }}
-          role='img'
-          aria-label='Harold Mzumara Headshot'
-        ></div>
+        {/* Availability Badge */}
+        <span className='inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium mb-5'>
+          <span className='w-2 h-2 rounded-full bg-emerald-500 animate-pulse' />
+          Open to Junior Full-Stack Opportunities
+        </span>
 
-        {/* 2. Primary Headline */}
-        <h1 className='text-6xl md:text-7xl font-extrabold text-gray-900 leading-tight drop-shadow-md'>
+        {/* Headshot */}
+        <div className='relative w-44 h-44 sm:w-52 sm:h-52 md:w-56 md:h-56 rounded-full overflow-hidden ring-4 ring-white shadow-xl mb-6 bg-slate-200'>
+          <Image
+            src='/images/harold-headshot.png'
+            alt='Harold Mzumara headshot'
+            fill
+            priority
+            className='object-cover object-top'
+          />
+        </div>
+
+        {/* Headline */}
+        <h1 className='text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight'>
           Harold <span className='text-blue-600'>Mzumara</span>
         </h1>
 
-        {/* 3. Value Proposition */}
-        <h2 className='mt-4 text-2xl text-gray-700 font-medium tracking-wide'>
-          Junior Web Developer | Building modern, full-stack solutions with{' '}
-          <strong>React</strong> & <strong>Next.js</strong>.
+        {/* Value Proposition */}
+        <h2 className='mt-4 text-lg sm:text-xl text-slate-600 font-medium leading-relaxed'>
+          Junior Full-Stack Developer building scalable web apps with{' '}
+          <span className='text-slate-900 font-semibold'>React</span>,{' '}
+          <span className='text-slate-900 font-semibold'>Next.js</span>,{' '}
+          <span className='text-slate-900 font-semibold'>Node.js</span> &amp;{' '}
+          <span className='text-slate-900 font-semibold'>MongoDB</span>.
         </h2>
 
-        {/* 4. Short, Engaging Bio */}
-        <p className='mt-6 text-xl text-gray-600 max-w-prose'>
-          I transform innovative ideas into efficient, scalable applications,
-          specializing in the MERN stack. Let&apos;s create impactful digital
-          experiences.
+        {/* Bio */}
+        <p className='mt-4 text-base text-slate-500 max-w-xl leading-relaxed'>
+          Based in Cape Town, South Africa. I turn real-world problems into
+          clean, reliable full-stack applications—from REST APIs and
+          authentication to responsive, modern interfaces.
         </p>
 
-        {/* 5. Call-to-Action Buttons */}
-        <div className='flex flex-wrap justify-center gap-4 mt-8'>
+        {/* CTAs */}
+        <div className='flex flex-wrap justify-center gap-3 mt-8'>
           <Link
             href='/projects'
-            className='px-8 py-3 text-lg font-semibold rounded-lg bg-blue-600 text-white shadow-xl hover:bg-blue-700 transition-transform duration-300 transform hover:scale-105'
+            className='px-6 py-3 text-sm font-semibold rounded-lg bg-blue-600 text-white shadow-sm hover:bg-blue-700 hover:-translate-y-0.5 transition-all'
           >
-            View My Projects ✨
+            View My Projects
           </Link>
 
           <Link
             href='/assets/resume.pdf'
             download
-            className='px-8 py-3 text-lg font-semibold rounded-lg bg-white text-gray-800 border-2 border-gray-300 shadow-md hover:border-blue-600 transition-colors duration-300 transform hover:scale-105'
+            className='px-6 py-3 text-sm font-semibold rounded-lg bg-white text-slate-800 border border-slate-300 shadow-sm hover:border-slate-400 hover:-translate-y-0.5 transition-all'
           >
             Download Resume
           </Link>
         </div>
       </div>
-    </main>
+    </section>
   )
 }

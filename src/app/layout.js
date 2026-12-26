@@ -1,50 +1,48 @@
-import "./globals.css";
-import { Geist, Geist_Mono } from "next/font/google";
-import Link from "next/link";
-import { Toaster } from "react-hot-toast";
+import './globals.css'
+import { Geist, Geist_Mono } from 'next/font/google'
+import Link from 'next/link'
+import { Toaster } from 'react-hot-toast'
+import Navbar from '@/components/Navbar'
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
+})
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+  variable: '--font-geist-mono',
+  subsets: ['latin'],
+})
 
 export const metadata = {
-  title: "Harold Mzumara Portfolio",
-  description: "Junior Web Developer Portfolio",
-};
+  title: 'Harold Mzumara | Junior Full-Stack Developer',
+  description:
+    'Full-stack web developer specializing in JavaScript, TypeScript, React, Redux Toolkit, Node.js, Express, MongoDB, and Next.js.',
+}
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <head></head>
-      <body className="bg-white text-gray-800 font-sans">
-        <Toaster position="top-right" />
-        <div className="min-h-screen flex flex-col items-center">
-          <header className="w-full p-4 shadow-md bg-gray-100">
-            <nav className="flex gap-6 justify-center">
-              <Link href="/" className="font-semibold">
-                Home
-              </Link>
-              <Link href="/projects">Projects</Link>
-              <Link href="/about">About</Link>
-              <Link href="/contact">Contact</Link>
-            </nav>
-          </header>
-          <main className="w-full max-w-4xl px-6 flex-grow flex flex-col items-center">
+    <html lang='en' className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className='font-sans antialiased'>
+        <Toaster position='top-right' />
+        <div className='min-h-screen flex flex-col'>
+          <Navbar />
+
+          <main className='w-full max-w-5xl mx-auto px-6 flex-grow flex flex-col'>
             {children}
           </main>
 
-          <footer className="w-full p-4 text-center text-sm text-gray-500 border-t mt-10">
-            &copy; {new Date().getFullYear()} Harold Mzumara. All rights
-            reserved.
+          <footer className='w-full border-t border-slate-200/80 bg-white/80 backdrop-blur-sm mt-16'>
+            <div className='max-w-5xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-slate-500'>
+              <p>
+                © {new Date().getFullYear()} Harold Mzumara. All rights
+                reserved.
+              </p>
+              <p>Built with Next.js & Tailwind CSS</p>
+            </div>
           </footer>
         </div>
       </body>
     </html>
-  );
+  )
 }

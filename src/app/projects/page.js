@@ -1,4 +1,3 @@
-// app/projects/page.js
 'use client'
 
 import ProjectCard from '@/components/ProjectCard'
@@ -6,41 +5,52 @@ import ProjectCard from '@/components/ProjectCard'
 export default function ProjectsPage() {
   const projects = [
     {
-      title: 'Personal Portfolio',
-      description: 'My portfolio showcasing web development projects.',
-      link: 'https://haroldmzumara.vercel.app/',
-    },
-    {
-      title: 'Haircut Service Website',
-      description: 'A frontend site for haircuts and grooming services.',
-      link: 'https://haroldcuts.vercel.app/',
-    },
-    {
-      title: 'Nutrify - Nutrition Planner', 
+      title: 'Our Store — Full-Stack E-Commerce',
       description:
-        'A full-stack MERN application for personalized meal planning and health tracking.',
+        'Full-stack e-commerce platform with authentication, category browsing, shopping cart workflows, order processing, and Stripe payments.',
+      link: 'https://haroldstore.vercel.app/',
+      tech: [
+        'React',
+        'Redux Toolkit',
+        'Node.js',
+        'Express',
+        'MongoDB',
+        'Stripe',
+      ],
+    },
+    {
+      title: 'Redux Dashboard',
+      description:
+        'Modern product catalog dashboard built with Vite and Redux Toolkit featuring dynamic data fetching and category filtering.',
+      link: 'https://redux-dashboard-theta.vercel.app/',
+      tech: ['Vanilla JavaScript', 'Redux Toolkit', 'Vite'],
+    },
+    {
+      title: 'Nutrify — Nutrition Planner',
+      description:
+        'Full-stack MERN calorie and macronutrient tracking application with JWT authentication and personalized meal planning.',
       link: 'https://nutrify-nu.vercel.app/',
-    },
-    {
-      title: 'Restaurant Website',
-      description: 'Frontend website for a restaurant business.',
-      link: 'https://harold-restaurant.vercel.app/',
-    },
-    {
-      title: 'Next.js E-Commerce Store',
-      description: 'A full-stack e-commerce store built with Next.js.',
-      link: 'https://next-ecommerce-store-jet.vercel.app/',
+      tech: ['MongoDB', 'Express', 'React', 'Node.js', 'JWT'],
     },
   ]
 
   return (
-    <main className='section space-y-6'>
-      <h2 className='text-3xl font-bold'>My Projects</h2>
-      <div className='grid gap-4 md:grid-cols-2 max-w-4xl mx-auto'>
-        {projects.map((project, index) => (
-          <ProjectCard key={index} {...project} />
+    <section className='py-12 space-y-8'>
+      <div className='space-y-2'>
+        <h1 className='text-3xl sm:text-4xl font-bold tracking-tight text-slate-900'>
+          Projects
+        </h1>
+        <p className='text-slate-600 max-w-2xl'>
+          Selected full-stack and frontend applications built with React,
+          Next.js, Node.js, Express, and MongoDB.
+        </p>
+      </div>
+
+      <div className='grid gap-6 sm:grid-cols-2'>
+        {projects.map((project) => (
+          <ProjectCard key={project.title} {...project} />
         ))}
       </div>
-    </main>
+    </section>
   )
 }
