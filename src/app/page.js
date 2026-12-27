@@ -38,9 +38,12 @@ export default function HomePage() {
 
         {/* Bio */}
         <p className='mt-4 text-base text-slate-500 max-w-xl leading-relaxed'>
-          Based in Cape Town, South Africa. I turn real-world problems into
-          clean, reliable full-stack applications—from REST APIs and
-          authentication to responsive, modern interfaces.
+          Junior Full-Stack Developer building practical web applications with
+          JavaScript, React, Node.js, Express and MongoDB. Based in Cape Town,
+          South Africa. I enjoy turning real-world problems into reliable web
+          applications, with hands-on experience in responsive interfaces, REST
+          APIs, authentication, database-driven features and payment
+          integration.
         </p>
 
         {/* CTAs */}
@@ -53,11 +56,11 @@ export default function HomePage() {
           </Link>
 
           <Link
-            href='/assets/resume.pdf'
+            href='/assets/Harold_Mzumara_Portfolio-cv.pdf'
             download
             className='px-6 py-3 text-sm font-semibold rounded-lg bg-white text-slate-800 border border-slate-300 shadow-sm hover:border-slate-400 hover:-translate-y-0.5 transition-all'
           >
-            Download Resume
+            Download CV
           </Link>
         </div>
       </div>
