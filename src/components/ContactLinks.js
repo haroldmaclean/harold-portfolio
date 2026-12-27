@@ -56,12 +56,12 @@ const ContactLinks = () => {
 
       <div className='text-center mt-8'>
         <a
-          href='/assets/resume.pdf'
+          href='/assets/Harold_Mzumara_Portfolio-cv'
           download
           className='inline-flex items-center bg-blue-600 text-white text-base sm:text-lg font-semibold px-7 py-3 rounded-lg shadow-md hover:bg-blue-700 transition-colors'
         >
           <FaDownload size={18} className='mr-3' />
-          Download My Resume (PDF)
+          Download CV (PDF)
         </a>
       </div>
 
